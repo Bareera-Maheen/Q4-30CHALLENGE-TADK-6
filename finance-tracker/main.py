@@ -4,6 +4,7 @@ from rich.console import Console
 from features.transactions.transactions import manage_transactions
 from features.budgets.budgets import manage_budgets
 from features.analytics.analytics import view_analytics
+from features.smart_financial_assistant.smart_financial_assistant import run_smart_assistant
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
                 "Manage Transactions",
                 "Manage Budgets",
                 "View Analytics",
+                "Smart Financial Assistant",
                 "Exit",
             ],
         ).ask()
@@ -28,6 +30,8 @@ def main():
             manage_budgets()
         elif choice == "View Analytics":
             view_analytics()
+        elif choice == "Smart Financial Assistant":
+            run_smart_assistant()
         elif choice == "Exit" or choice is None:
             console.print("[bold green]Goodbye![/bold green]")
             break
